@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HuzurTowny | Resmi Web Sitesi</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Genel Reset ve Tema Ayarları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #050b14;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Arka Plan Gökyüzü Efekti */
+        .hareketli-gokyuzu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #091a2f 0%, #050b14 50%, #0c1020 100%);
+            z-index: -2;
+        }
+
+        .gokyuzu-efekt {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            opacity: 0.25;
+            z-index: -1;
+            animation: gokyuzuDalgalanma 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes gokyuzuDalgalanma {
+            0% { transform: scale(1) translateY(0); }
+            100% { transform: scale(1.1) translateY(-20px); }
+        }
+
+        /* ÜST MENÜ (Navbar) */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 11, 20, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(33, 150, 243, 0.2);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #2196f3, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .logo:hover {
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.6));
+        }
+
+        .nav-linkler a {
+            color: #b0bec5;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-linkler a:hover {
+            color: #00e5ff;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+        }
+
+        /* 1. BÖLÜM: ANA GİRİŞ (Hero Section) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #1e88e5, #00e5ff, #64ffda);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.3));
+            margin-bottom: 10px;
+            animation: sarsilma 3s infinite alternate;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #b0bec5;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        /* Butonlar ve IP Alanı */
+        .ana-kutu-alani {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .buton-grubu {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ip-kutu {
+            background: rgba(9, 26, 47, 0.8);
+            border: 2px solid #2196f3;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
+            transition: 0.3s;
+        }
+
+        .ip-kutu:hover {
+            transform: translateY(-3px);
+            border-color: #00e5ff;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.5);
+        }
+
+        .ip-kutu i { color: #00e5ff; font-size: 1.2rem; }
+        .ip-metin { font-family: monospace; font-size: 1.1rem; font-weight: 700; color: #fff; }
+        
+        .surum-etiket {
+            font-size: 0.8rem;
+            background: #ff9800;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+        }
+
+        .tikla-kopyala { font-size: 0.8rem; background: #2196f3; padding: 4px 10px; border-radius: 20px; font-weight: bold; }
+
+        /* Aktiflik Göstergesi ve Uyarı Alanı */
+        .aktiflik-grup-kapsayici {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .canli-oyuncu-kapsayici {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #00c853;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 200, 83, 0.1);
+            padding: 6px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 200, 83, 0.3);
+            text-shadow: 0 0 10px rgba(0, 200, 83, 0.4);
+        }
+
+        .baslatma-uyari {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            display: none;
+            animation: yukaridanGelme 0.4s ease forwards;
+        }
+
+        @keyframes yukaridanGelme {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sinyal-noktasi {
+            width: 8px;
+            height: 8px;
+            background-color: #00c853;
+            border-radius: 50%;
+            display: inline-block;
+            animation: yanipSonme 1.5s infinite ease-in-out;
+        }
+
+        @keyframes yanipSonme {
+            0% { opacity: 0.4; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 5px #00c853); }
+            100% { opacity: 0.4; transform: scale(0.9); }
+        }
+
+        .yt-buton {
+            background: #ff0000;
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        .yt-buton:hover {
+            transform: translateY(-3px);
+            background: #cc0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+        }
+
+        .asagi-kaydir {
+            position: absolute;
+            bottom: 30px;
+            font-size: 1.5rem;
+            color: #00e5ff;
+            animation: zıplama 2s infinite;
+            cursor: pointer;
+        }
+
+        /* OYUN FOTOĞRAFI BÖLGESİ */
+        .oyun-foto-konteyner {
+            width: 100%;
+            background: #050b14;
+            padding: 60px 10% 20px 10%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .oyun-fotografi {
+            width: 100%;
+            max-width: 1000px;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            border: 3px solid rgba(33, 150, 243, 0.4);
+            box-shadow: 0 15px 35px rgba(33, 150, 243, 0.3);
+            object-fit: cover;
+        }
+
+        /* 2. BÖLÜM: SUNUCU ÖZELLİKLERİ */
+        .ozellikler {
+            padding: 60px 10% 100px 10%;
+            background: #050b14;
+            text-align: center;
+        }
+
+        .bölüm-baslik {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .bölüm-baslik::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; left: 25%; width: 50%; height: 3px;
+            background: #00e5ff;
+            box-shadow: 0 0 10px #00e5ff;
+        }
+
+        .kartlar-alani {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .kart {
+            background: rgba(9, 26, 47, 0.5);
+            border: 1px solid rgba(33, 150, 243, 0.2);
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .kart:hover {
+            transform: translateY(-10px);
+            border-color: #00e5ff;
+            background: rgba(14, 40, 71, 0.7);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+        }
+
+        .kart i {
+            font-size: 2.5rem;
+            color: #00e5ff;
+            margin-bottom: 20px;
+        }
+
+        .kart h3 { margin-bottom: 15px; font-size: 1.4rem; }
+        .kart p { color: #b0bec5; font-size: 0.95rem; line-height: 1.6; }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: #02060c;
+            border-top: 1px solid rgba(33, 150, 243, 0.1);
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .bildirim {
+            position: fixed;
+            bottom: -60px; left: 50%;
+            transform: translateX(-50%);
+            background: #00c853;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0,200,83,0.4);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 9999;
+        }
+        .bildirim.aktif { bottom: 40px; }
+
+        /* UYUMLULUK AYARLARI (RESPONSIVE) */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 4%;
+                flex-direction: column;
+                gap: 8px;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 1.35rem;
+                text-align: center;
+            }
+
+            .nav-linkler {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 8px 14px;
+            }
+
+            .nav-linkler a {
+                margin: 0;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding-top: 120px;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+                letter-spacing: 1px;
+                line-height: 1.05;
+                word-break: break-word;
+                max-width: 100%;
+            }
+
+            .hero p {
+                font-size: 0.92rem;
+                letter-spacing: 2px;
+                margin-bottom: 30px;
+                padding: 0 8px;
+            }
+
+            .ana-kutu-alani {
+                gap: 18px;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .buton-grubu {
+                flex-direction: column;
+                width: 100%;
+                max-width: 360px;
+                gap: 14px;
+            }
+
+            .ip-kutu,
+            .yt-buton {
+                width: 100%;
+                justify-content: center;
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
+
+            .ip-kutu {
+                flex-wrap: wrap;
+                gap: 8px;
+                border-radius: 22px;
+                text-align: center;
+            }
+
+            .ip-metin {
+                font-size: 0.92rem;
+                word-break: break-all;
+                text-align: center;
+            }
+
+            .surum-etiket,
+            .tikla-kopyala {
+                font-size: 0.72rem;
+                padding: 4px 8px;
+            }
+
+            .aktiflik-grup-kapsayici {
+                width: 100%;
+                max-width: 360px;
+            }
+
+            .canli-oyuncu-kapsayici {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+                font-size: 0.95rem;
+                padding: 10px 14px;
+                flex-wrap: wrap;
+            }
+
+            .baslatma-uyari {
+                text-align: center;
+                font-size: 0.8rem;
+                line-height: 1.4;
+                padding: 0 10px;
+            }
+
+            .oyun-foto-konteyner {
+                padding: 40px 5% 20px 5%;
+            }
+
+            .oyun-fotografi {
+                border-width: 2px;
+                border-radius: 12px;
+            }
+
+            .ozellikler {
+                padding: 40px 5% 60px 5%;
+            }
+
+            .bölüm-baslik {
+                font-size: 1.8rem;
+                margin-bottom: 40px;
+            }
+
+            .kartlar-alani {
+                gap: 20px;
+            }
+
+            .kart {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 0.82rem;
+                letter-spacing: 1.5px;
+            }
+
+            .ip-kutu {
+                padding: 12px 10px;
+            }
+
+            .ip-metin {
+                font-size: 0.82rem;
+            }
+
+            .canli-oyuncu-kapsayici {
+                font-size: 0.88rem;
+            }
+
+            .yt-buton {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hareketli-gokyuzu"></div>
+    <div class="gokyuzu-efekt"></div>
+
+    <nav class="navbar">
+        <a href="#ana-sayfa" class="logo">HuzurTowny</a>
+        <div class="nav-linkler">
+            <a href="#ana-sayfa">Ana Sayfa</a>
+            <a href="#ozellikler">Özellikler</a>
+            <!-- YouTube linki güncellendi -->
+            <a href="https://youtube.com/@huzurcraft1?si=0KkXSqYaRntmv1gj" target="_blank">YouTube</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="ana-sayfa">
+        <h1>HUZURTOWNY</h1>
+        <p>Gelişmiş Towny Sunucusu</p>
+        
+        <div class="ana-kutu-alani">
+            <div class="buton-grubu">
+                <div class="ip-kutu" onclick="ipKopyala()">
+                    <i class="fa-solid fa-server"></i>
+                    <span class="ip-metin" id="sunucuIp">huzurtowny.exaroton.me</span>
+                    <span class="surum-etiket">1.21.11</span>
+                    <span class="tikla-kopyala">KOPYALA</span>
+                </div>
+
+                <!-- YouTube butonu linki güncellendi -->
+                <a href="https://youtube.com/@huzurcraft1?si=0KkXSqYaRntmv1gj" target="_blank" class="yt-buton">
+                    <i class="fa-brands fa-youtube"></i> YouTube
+                </a>
+            </div>
+
+            <div class="aktiflik-grup-kapsayici">
+                <div class="canli-oyuncu-kapsayici" id="oyuncuAlani">
+                    <span class="sinyal-noktasi" id="sinyalNokta"></span>
+                    <span id="aktifOyuncu">Aktif Oyuncu: Yükleniyor...</span>
+                </div>
+                <div class="baslatma-uyari" id="baslatmaUyari">
+                    Sunucuyu başlatmak için sunucuya girmeniz yeterlidir.
+                </div>
+            </div>
+        </div>
+
+        <i class="fa-solid fa-chevron-down asagi-kaydir" onclick="document.getElementById('foto-bolgesi').scrollIntoView();"></i>
+    </section>
+
+    <div class="oyun-foto-konteyner" id="foto-bolgesi">
+        <img src="https://images.unsplash.com/photo-1627856013091-fed6e4e30025?auto=format&fit=crop&w=1200&q=80" alt="Minecraft Shaderli Dağ Manzarası" class="oyun-fotografi">
+    </div>
+
+    <section class="ozellikler" id="ozellikler">
+        <h2 class="bölüm-baslik">Neden HuzurTowny?</h2>
+        
+        <div class="kartlar-alani">
+            <div class="kart">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Yüksek Performans</h3>
+                <p>Exaroton altyapısı sayesinde kasaba savaşlarında ve büyük yapılarda donma olmadan akıcı bir Towny deneyimi.</p>
+            </div>
+
+            <div class="kart">
+                <i class="fa-solid fa-earth-americas"></i>
+                <h3>Gelişmiş Kasaba Sistemi</h3>
+                <p>Kendi krallığını kur, dostluklar edin, ticaret yap ve dünyanın en güçlü medeniyeti haline gel!</p>
+            </div>
+
+            <div class="kart">
+                <i class="fa-solid fa-gavel"></i>
+                <h3>Adaletli Yönetim</h3>
+                <p>Hileye asla göz yumulmayan, oyuncu haklarını koruyan adil ve tecrübeli bir yetkili kadrosu.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 HuzurTowny. Tüm Hakları Saklıdır.
+    </footer>
+
+    <div id="bildirimKutusu" class="bildirim">IP Adresi Kopyalandı! 🚀</div>
+
+    <script>
+        function ipKopyala() {
+            navigator.clipboard.writeText("huzurtowny.exaroton.me");
+            const bildirim = document.getElementById("bildirimKutusu");
+            bildirim.classList.add("aktif");
+            setTimeout(function() {
+                bildirim.classList.remove("aktif");
+            }, 2500);
+        }
+
+        function sunucuDurumunuGuncelle() {
+            const sunucuIP = "huzurtowny.exaroton.me";
+            const metinAlani = document.getElementById("aktifOyuncu");
+            const kutuAlani = document.getElementById("oyuncuAlani");
+            const sinyal = document.getElementById("sinyalNokta");
+            const uyariMetni = document.getElementById("baslatmaUyari");
+
+            fetch(`https://api.mcsrvstat.us/2/${sunucuIP}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.online === true) {
+                        metinAlani.textContent = "Aktif Oyuncu: " + data.players.online + " / " + data.players.max;
+                        
+                        kutuAlani.style.color = "#00c853";
+                        kutuAlani.style.background = "rgba(0, 200, 83, 0.1)";
+                        kutuAlani.style.borderColor = "rgba(0, 200, 83, 0.3)";
+                        sinyal.style.backgroundColor = "#00c853";
+                        
+                        uyariMetni.style.display = "none";
+                    } else {
+                        metinAlani.textContent = "Sunucu Şu An Pasif";
+                        
+                        kutuAlani.style.color = "#d50000";
+                        kutuAlani.style.background = "rgba(213, 0, 0, 0.1)";
+                        kutuAlani.style.borderColor = "rgba(213, 0, 0, 0.3)";
+                        sinyal.style.backgroundColor = "#d50000";
+                        
+                        uyariMetni.style.display = "block";
+                    }
+                })
+                .catch(error => {
+                    metinAlani.textContent = "Aktif Oyuncu: Sunucu Aktif";
+                    kutuAlani.style.color = "#00c853";
+                    kutuAlani.style.background = "rgba(0, 200, 83, 0.1)";
+                    kutuAlani.style.borderColor = "rgba(0, 200, 83, 0.3)";
+                    sinyal.style.backgroundColor = "#00c853";
+                    uyariMetni.style.display = "none";
+                });
+        }
+
+        sunucuDurumunuGuncelle();
+        setInterval(sunucuDurum
